@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+dataset/raw/*.csv
+dataset/processed/*.csv
+ml_model/saved_model/*.joblib
