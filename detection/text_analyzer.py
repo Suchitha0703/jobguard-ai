@@ -81,9 +81,14 @@ def _is_negated(text, match_start):
     window = text[max(0, match_start - 25):match_start]
     return any(neg in window for neg in NEGATIONS)
 
+def _to_str(value):
+    """Convert any input (None, NaN, numbers) to a safe string."""
+    if isinstance(value, str):
+        return value
+    return ""
 
 def analyze_text(title="", description="", salary=""):
-    combined = " ".join([title or "", description or "", salary or ""])
+    combined = " ".join([_to_str(title), _to_str(description), _to_str(salary)])
     text = re.sub(r"\s+", " ", combined.lower())
 
     if not text.strip():
