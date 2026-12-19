@@ -10,6 +10,7 @@ RULES = [
             r"(pay|paying|deposit|submit|send|transfer)\s+(a\s+|an\s+|the\s+)?(small\s+)?(registration|processing|training|security|refundable|application|joining|kit|onboarding)\s*(fee|fees|deposit|charge|charges|amount)",
             r"(registration|processing|training|security|joining|onboarding)\s+(fee|fees|deposit|charges?)\s+(of|is|are|required|applicable|to be paid)",
             r"refundable\s+(security\s+)?deposit",
+                        r"(pay|deposit|submit|send|transfer)\s+(rs\.?|inr|₹|\$)\s*\d[\d,]*\s+(as|towards|for)\s+(a\s+|an\s+|the\s+)?(registration|processing|training|security|joining|onboarding|application)\s*(fee|fees|deposit|charge|charges)",
         ],
     },
     {
@@ -17,7 +18,7 @@ RULES = [
         "severity": "medium",
         "message": "The posting mentions paying for a certificate, training or kit, which is a common internship-scam pattern.",
         "patterns": [
-            r"(pay|paid|fee|charge)\s+\w*\s*(for\s+)?(the\s+)?(internship\s+)?certificate",
+            r"(pay|paid|fee|charge)\s+(?:(?:rs\.?|inr|₹|\$)\s*\d[\d,]*\s+)?\w*\s*(for\s+)?(the\s+)?(internship\s+)?certificate",
             r"certificate\s+(fee|charges?|cost)",
             r"(training|course)\s+(fee|charges?)\s+(of|is|required)",
         ],

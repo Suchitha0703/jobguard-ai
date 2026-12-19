@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -37,6 +37,8 @@ def test_clean_posting_has_no_findings():
 
 def test_empty_text_is_skipped():
     assert analyze_text()["status"] == "skipped"
+
+
 def test_manual_example_multiple_findings():
     r = analyze_text(description="Urgent! Pay a refundable security deposit of Rs 5000. 100% job guarantee. Contact us on WhatsApp.")
     found = ids(r)
@@ -60,35 +62,26 @@ def test_extra_whitespace_and_case():
     assert "TXT_UPFRONT_FEE" in ids(r)
 
 
-def test_genuine_posting_mentioning_whatsapp_support():
+def test_genuine_posting_with_negated_payment():
     r = analyze_text(description="Our HR team will email you the interview schedule. We never ask for any payment.")
     assert r["findings"] == []
-def test_manual_example_multiple_findings():
-    r = analyze_text(description="Urgent! Pay a refundable security deposit of Rs 5000. 100% job guarantee. Contact us on WhatsApp.")
-    found = ids(r)
-    assert "TXT_UPFRONT_FEE" in found
-    assert "TXT_GUARANTEED_JOB" in found
-    assert "TXT_OFFPLATFORM_CONTACT" in found
 
 
-def test_negation_without_fee():
-    r = analyze_text(description="Apply without any registration fee.")
-    assert "TXT_UPFRONT_FEE" not in ids(r)
-
-
-def test_none_inputs_do_not_crash():
-    r = analyze_text(title=None, description=None, salary=None)
-    assert r["status"] == "skipped"
-
-
-def test_extra_whitespace_and_case():
-    r = analyze_text(description="PAY   A   REGISTRATION    FEE now")
-    assert "TXT_UPFRONT_FEE" in ids(r)
-
-
-def test_genuine_posting_mentioning_whatsapp_support():
-    r = analyze_text(description="Our HR team will email you the interview schedule. We never ask for any payment.")
-    assert r["findings"] == []
 def test_nan_inputs_do_not_crash():
     r = analyze_text(title="Python Developer", description="Apply via careers page.", salary=float("nan"))
     assert r["status"] == "ok"
+
+
+def test_amount_between_pay_and_certificate():
+    r = analyze_text(description="Pay Rs 999 for the internship certificate and start immediately.")
+    assert "TXT_CERTIFICATE_FEE" in ids(r)
+
+
+def test_deposit_amount_as_processing_charges():
+    r = analyze_text(description="Kindly deposit Rs 2500 as processing charges to proceed.")
+    assert "TXT_UPFRONT_FEE" in ids(r)
+
+
+def test_salary_wording_is_not_a_fee():
+    r = analyze_text(description="We pay Rs 500 per hour for this role.")
+    assert r["findings"] == []
