@@ -35,6 +35,7 @@ def main():
     df = pd.read_csv(RAW_CSV)
     df["text"] = build_text(df)
     groups = make_groups(df)
+    df["group"] = groups
 
     train_df, test_df = grouped_split(df, groups)
 
@@ -50,7 +51,7 @@ def main():
     print(f"Descriptions shared between train and test: {len(overlap)}")
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    cols = ["job_id", "text", "fraudulent"]
+    cols = ["job_id", "text", "fraudulent", "group"]
     train_df[cols].to_csv(PROCESSED_DIR / "train.csv", index=False)
     test_df[cols].to_csv(PROCESSED_DIR / "test.csv", index=False)
     print("Saved train.csv and test.csv to dataset/processed/")
