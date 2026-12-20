@@ -10,7 +10,7 @@
 6. The ML model. EMSCAD: 17,880 postings, 4.84% fraudulent. TF-IDF plus Logistic Regression. Grouped, stratified split so duplicate descriptions cannot leak. Test PR-AUC 0.856 against a 0.048 baseline. Cross-validation 0.868 with std 0.033.
 7. Thresholds and honesty about them. Chosen from out-of-fold training results before the test set was scored. At 0.3: precision 0.455, recall 0.936. At 0.6: precision 0.836, recall 0.769. Only 173 fraud cases in the test set, so these are noisy.
 8. Rules, URL, email and company checks. Never fetch a submitted URL (no SSRF). Free-mail is only a low signal. Missing data is "not checked", never safe. Rules fired on only 0.7% of EMSCAD fraud, so EMSCAD does not validate them.
-9. Evaluation. Development set (20 postings I wrote): 5 of 8 scam-style caught at Medium or High, 0 of 8 genuine-style flagged. FRESH SET: PLACEHOLDER. Replace with your own results from run_eval.py fresh, misses included.
+9. Evaluation. Development set (20 postings I wrote): 5 of 8 scam-style caught at Medium or High, 0 of 8 genuine-style flagged. SECOND SYNTHETIC SET (10 postings written by the AI assistant, not independent): 4 of 6 scam-style caught at Medium or High, 1 of 4 genuine-style flagged, 0 of 6 caught at High only. No text rule fired on any scam-style posting.
 10. What it gets wrong. Evasive wording (transfer to block a seat, "WA only") scored Low. A fee demand plus a WhatsApp redirect scored 19, one point under Medium. The model scored fee-style scams low, because EMSCAD has few. Lookalike check misses names like brand-careers.com.
 11. Security. CSRF on every POST, CSP with no inline scripts, escaped output, parameterised SQL, secrets in .env, request and field limits, outbound timeout and no redirects. 127 automated tests.
 12. Limitations and future work. Login and per-user history, rate limiting, calibration, a newer and larger dataset including Indian internship scams, live reputation checks, multilingual support.
@@ -35,3 +35,4 @@ Before recording: run python app.py, open http://127.0.0.1:5000, have the dashbo
 - Why do you never open submitted URLs? A server that fetches user-supplied links can be tricked into reaching internal addresses (SSRF), and fetching a malicious page is itself a risk.
 - What does the score mean? A weighted heuristic. It is not a probability and has not been calibrated.
 - What would you change first? Collect and label recent Indian internship scam postings, then re-evaluate the model and rules on data that matches the target scams.
+

@@ -89,7 +89,7 @@ The thresholds were chosen from out-of-fold training results before the test set
 
 **Development evaluation (20 postings I wrote, so optimistic):** at Medium or High, 5 of 8 scam-style postings were caught and 0 of 8 genuine-style ones were flagged. At High only, 2 of 8 were caught. Evasive wording and a fee demand with a WhatsApp redirect were missed.
 
-**Fresh evaluation (written independently, run once):** TODO. Fill in after running `python evaluation\run_eval.py fresh`.
+**Second evaluation set (10 postings written by the AI assistant that helped build this project, so synthetic and not independent of the rules; run once, rules not changed afterwards):** at Medium or High, 4 of 6 scam-style postings were caught and 1 of 4 genuine-style postings was flagged. At High only, 0 of 6 were caught. None of the text rules fired on any scam-style posting, so the catches came from the ML score, the free-mail signal and link checks. The two misses had no ML signal and no rule match. The false alarm was a small firm using a Gmail address whose text the model scored high. On the development set rules fired on 6 of 8 scam-style postings, which suggests they fit the wording of those cases and generalise poorly. With 10 cases these figures show behaviour and are not accuracy estimates.
 
 **Tests:** 127 automated tests (unit, security and integration). Safe Browsing was tested only with mocked responses. TODO: live check once an API key is configured.
 
@@ -119,5 +119,6 @@ reports/                   evaluation outputs
 ## Data and privacy
 
 Links you enter may be sent to Google Safe Browsing when that check is enabled. Nothing else leaves the server.
+
 
 
