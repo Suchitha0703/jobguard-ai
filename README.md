@@ -105,7 +105,19 @@ The thresholds were chosen from out-of-fold training results before the test set
 
 ## Project layout
 
+```
+app.py, config.py          Flask app factory and settings
+detection/                 text, url, email, company, reputation analyzers, risk engine, pipeline
+ml_model/                  preprocess, train, evaluate, predict
+database/                  schema and SQLite helpers
+templates/, static/        Bootstrap pages, Chart.js dashboard
+evaluation/                labelled cases and evaluation harness
+tests/                     unit, security and integration tests
+reports/                   evaluation outputs
+```
+
 ## Data and privacy
 
 Links you enter may be sent to Google Safe Browsing when that check is enabled. Nothing else leaves the server.
+
 
