@@ -55,8 +55,11 @@ def analyze_url(raw_url):
         return {"module": "url_analyzer", "status": "ok", "normalized_url": None, "findings": [
             _finding("URL_INVALID", "medium", "verified", error, str(raw_url)[:100])]}
 
+    if url is None:
+        return {"module": "url_analyzer", "status": "skipped", "normalized_url": None, "findings": []}
+
     parsed = urlparse(url)
-    host = parsed.hostname.lower()
+    host = (parsed.hostname or "").lower()
     findings = []
 
     if parsed.scheme.lower() == "http" and "http://" in url.lower():
@@ -110,3 +113,4 @@ def analyze_url(raw_url):
                                  f".{labels[-1]}"))
 
     return {"module": "url_analyzer", "status": "ok", "normalized_url": url, "findings": findings}
+
