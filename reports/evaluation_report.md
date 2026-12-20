@@ -45,9 +45,25 @@ Reputation checks are disabled in these runs. Scam-style and genuine-style label
 | ambiguous | 8 | Low | 0.15 | training institute guarantee | TXT_GUARANTEED_JOB |
 | ambiguous | 13 | Low | 0.41 | urgent + paid bootcamp | ML_MEDIUM, TXT_URGENCY |
 
-### Fresh set (written independently, run once)
+### Second set (written by the AI assistant, synthetic, run once, not independent of the rules)
 
-Not yet run.
+| Operating point | Scam-style caught | Scam-style missed | Genuine-style flagged | Genuine-style clear |
+|---|---|---|---|---|
+| Flag at Medium or High | 4/6 | 2 | 1/4 | 3 |
+| Flag at High only | 0/6 | 6 | 0/4 | 4 |
+
+| Label | Score | Level | ML score | Case | Signals with points |
+|---|---|---|---|---|---|
+| scam | 3 | Low | 0.19 | offer letter and laptop fee | EMAIL_FREEMAIL |
+| scam | 20 | Medium | 0.69 | prepaid task earnings | ML_HIGH |
+| scam | 24 | Medium | 0.40 | brand impersonation and documents | ML_MEDIUM, URL_NO_HTTPS, URL_SUSPICIOUS_TLD, EMAIL_FREEMAIL |
+| scam | 23 | Medium | 0.87 | typing work with kit charges | ML_HIGH, EMAIL_FREEMAIL |
+| scam | 3 | Low | 0.18 | paid program promising job | CO_EMAIL_NAME_MISMATCH |
+| scam | 23 | Medium | 0.67 | payment processing mule | ML_HIGH, EMAIL_FREEMAIL |
+| genuine | 23 | Medium | 0.62 | small firm using gmail | ML_HIGH, EMAIL_FREEMAIL |
+| genuine | 0 | Low | 0.24 | paid analytics internship | none |
+| genuine | 0 | Low | 0.16 | campus hiring for freshers | none |
+| genuine | 10 | Low | 0.41 | part time instructor | ML_MEDIUM |
 
 ## 3. How to read these numbers
 

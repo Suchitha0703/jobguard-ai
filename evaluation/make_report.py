@@ -50,7 +50,7 @@ def main():
               "and ambiguous cases are listed but never counted as errors.", ""]
     lines += pipeline_section("Development set (written by the author while building the rules, so optimistic)",
                               load("pipeline_eval_development.json"))
-    lines += pipeline_section("Fresh set (written independently, run once)", load("pipeline_eval_fresh.json"))
+    lines += pipeline_section("Second set (written by the AI assistant, synthetic, run once, not independent of the rules)", load("pipeline_eval_fresh.json"))
     lines += ["## 3. How to read these numbers", "",
               "- Small samples: a handful of cases cannot support accuracy claims.",
               "- The development set was used while tuning rules, so treat it as a behaviour check.",
@@ -62,3 +62,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

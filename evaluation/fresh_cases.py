@@ -1,8 +1,51 @@
-﻿# Put your OWN cases here (6 scam-style, 4 genuine-style), written before you look at the rules again.
-# Run them once with:  python evaluation\run_eval.py fresh
-# Copy the helper from eval_cases.py:  from evaluation.eval_cases import case
-from evaluation.eval_cases import case
+﻿from evaluation.eval_cases import case
+
+# Second set: written by the AI assistant, synthetic, based on commonly reported scam patterns.
+# NOT independent of the rules. Run once, report the result, do not tune the rules afterwards.
 
 CASES = [
-    # case("scam", "short name", job_title="...", company_name="...", description="...", recruiter_email="..."),
+    case("scam", "offer letter and laptop fee",
+         job_title="Software Developer Intern", company_name="Nexora Infotech",
+         description="Congratulations! You have been selected for our internship program. To receive your offer letter and laptop, please pay Rs 4500 as a one time refundable amount. Reply on WhatsApp on the number shared in this message to proceed.",
+         recruiter_email="nexora.hr2024@gmail.com"),
+    case("scam", "prepaid task earnings",
+         job_title="Part Time Online Task Work", company_name="Digital Boost Network",
+         description="Earn Rs 3000 to 5000 daily by liking and rating videos from your phone. No skills needed, work only 1 hour a day. First complete a small prepaid task to unlock your earnings. The amount is returned with commission. Join our Telegram channel to begin."),
+    case("scam", "brand impersonation and documents",
+         job_title="Graduate Trainee", company_name="Infotree Global",
+         description="We are hiring freshers. Selection is direct with no exam. Submit your Aadhaar copy, PAN card and bank passbook photo on our portal link for verification and salary setup.",
+         recruiter_email="recruitment.infotree@outlook.com",
+         company_website="https://www.infotreeglobal.com",
+         application_url="http://infotree-recruitment-portal.top/apply"),
+    case("scam", "typing work with kit charges",
+         job_title="Work From Home Data Entry", company_name="Sky Typing Works",
+         description="Daily typing work from home. We will courier a laptop and documents to you. Registration kit charges of Rs 1800 need to be transferred before dispatch. Monthly salary 28000.",
+         recruiter_email="skytypingworks@yahoo.com"),
+    case("scam", "paid program promising job",
+         job_title="Digital Marketing Trainee", company_name="BlueStone Academy",
+         description="Join our 3 month program and get a job at our partner firms after completion. Program cost is Rs 25000, which includes your certificate. Seats are filling fast, so confirm your seat today.",
+         recruiter_email="admissions@bluestone-academy.in"),
+    case("scam", "payment processing mule",
+         job_title="Payment Processing Assistant", company_name="Global Remit Solutions",
+         description="Receive payments into your personal bank account and forward them to our clients, keeping 10 percent as your commission. No experience required. Reply with your bank account details to get started.",
+         recruiter_email="globalremit.jobs@gmail.com"),
+
+    case("genuine", "small firm using gmail",
+         job_title="Junior Accountant", company_name="Verma and Sons Traders",
+         description="We are a small trading firm in Pune looking for a junior accountant with Tally knowledge. Salary 18000 to 22000 per month. Send your resume by email and we will call shortlisted candidates for an interview at our office.",
+         recruiter_email="vermatraders.hr@gmail.com"),
+    case("genuine", "paid analytics internship",
+         job_title="Data Analyst Intern", company_name="Finlytics Software Pvt Ltd",
+         description="Three month paid internship with our analytics team. Stipend Rs 20000 per month. You will work with SQL and Power BI under a mentor. Apply through the careers page on our website. We never ask candidates for any payment.",
+         recruiter_email="careers@finlytics.com", company_website="https://finlytics.com",
+         application_url="https://finlytics.com/careers/data-analyst-intern"),
+    case("genuine", "campus hiring for freshers",
+         job_title="Associate Software Engineer", company_name="Brightwave Technologies",
+         description="Brightwave Technologies is hiring freshers for Associate Software Engineer. Candidates need a BE or BTech degree with 60 percent marks. Apply on the official careers website. Shortlisted candidates take an online assessment followed by two interviews.",
+         company_website="https://www.brightwavetech.com",
+         application_url="https://www.brightwavetech.com/careers"),
+    case("genuine", "part time instructor",
+         job_title="Python Instructor", company_name="Greenleaf Learning Centre",
+         description="We run weekend coding classes for school students and need a part time Python instructor. Pay is Rs 600 per session. Share your resume and a short teaching demo video link by email. Interviews are held at our centre.",
+         recruiter_email="hello@greenleaflearning.in", company_website="https://greenleaflearning.in"),
 ]

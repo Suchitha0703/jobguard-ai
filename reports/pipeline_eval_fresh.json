@@ -1,0 +1,123 @@
+{
+  "set": "fresh",
+  "medium_or_high": {
+    "TP": 4,
+    "FN": 2,
+    "FP": 1,
+    "TN": 3,
+    "scam_total": 6,
+    "genuine_total": 4
+  },
+  "high_only": {
+    "TP": 0,
+    "FN": 6,
+    "FP": 0,
+    "TN": 4,
+    "scam_total": 6,
+    "genuine_total": 4
+  },
+  "cases": [
+    {
+      "label": "scam",
+      "name": "offer letter and laptop fee",
+      "score": 3,
+      "level": "Low",
+      "ml": 0.186,
+      "signals": [
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "prepaid task earnings",
+      "score": 20,
+      "level": "Medium",
+      "ml": 0.6932,
+      "signals": [
+        "ML_HIGH"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "brand impersonation and documents",
+      "score": 24,
+      "level": "Medium",
+      "ml": 0.4049,
+      "signals": [
+        "ML_MEDIUM",
+        "URL_NO_HTTPS",
+        "URL_SUSPICIOUS_TLD",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "typing work with kit charges",
+      "score": 23,
+      "level": "Medium",
+      "ml": 0.8747,
+      "signals": [
+        "ML_HIGH",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "paid program promising job",
+      "score": 3,
+      "level": "Low",
+      "ml": 0.1828,
+      "signals": [
+        "CO_EMAIL_NAME_MISMATCH"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "payment processing mule",
+      "score": 23,
+      "level": "Medium",
+      "ml": 0.6684,
+      "signals": [
+        "ML_HIGH",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "small firm using gmail",
+      "score": 23,
+      "level": "Medium",
+      "ml": 0.6199,
+      "signals": [
+        "ML_HIGH",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "paid analytics internship",
+      "score": 0,
+      "level": "Low",
+      "ml": 0.2375,
+      "signals": []
+    },
+    {
+      "label": "genuine",
+      "name": "campus hiring for freshers",
+      "score": 0,
+      "level": "Low",
+      "ml": 0.1565,
+      "signals": []
+    },
+    {
+      "label": "genuine",
+      "name": "part time instructor",
+      "score": 10,
+      "level": "Low",
+      "ml": 0.4135,
+      "signals": [
+        "ML_MEDIUM"
+      ]
+    }
+  ]
+}
