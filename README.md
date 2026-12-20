@@ -98,6 +98,7 @@ The thresholds were chosen from out-of-fold training results before the test set
 - EMSCAD is an older, mostly Western dataset. The model learns some dataset artifacts (for example template phrases such as "apply using" and "link"), and it scored fee-style scams low in my tests.
 - The form gives the model less text than it was trained on, so its scores on short inputs are less reliable.
 - Rule patterns are regular expressions. Scammers can reword around them, and genuine postings can trigger them (for example a paid course that states its fee).
+- The negation check looks at the 25 characters before a match, so an unrelated word such as 'no' can hide a real warning sign. In a test, 'Selection is direct with no exam. Submit your Aadhaar copy...' produced no sensitive-data finding, while the same text without 'no exam' did. In the second evaluation set no text rule fired on any scam-style posting, including ones with fee and WhatsApp wording that differed from the patterns.
 - Company checks compare names and domains as text. They do not confirm the company exists, and the lookalike check misses patterns such as `brandname-careers.com`.
 - Score weights, module caps and level cutoffs are untuned policy choices. The ML score is not calibrated.
 - There is no login yet. All visitors share one history, so do not deploy this publicly as is. There is also no rate limiting.
@@ -119,6 +120,7 @@ reports/                   evaluation outputs
 ## Data and privacy
 
 Links you enter may be sent to Google Safe Browsing when that check is enabled. Nothing else leaves the server.
+
 
 
 
