@@ -25,7 +25,7 @@ DISCLAIMER = (
 
 RECOMMENDATIONS = {
     "Low": [
-        "No strong warning signs were found, but that is not a guarantee.",
+        "Few warning signs were found by the checks that ran. Read any listed warning signs carefully, because Low is not a guarantee.",
         "Verify the employer on its official website and careers page before sharing personal documents.",
         "Never pay any fee to get a job, internship, or certificate.",
     ],
@@ -142,3 +142,4 @@ def assess_risk(module_results, ml_score=None):
         "recommendations": RECOMMENDATIONS[level],
         "disclaimer": DISCLAIMER,
     }
+
