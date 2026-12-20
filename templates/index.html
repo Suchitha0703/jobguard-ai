@@ -1,58 +1,85 @@
 ﻿{% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-lg-9">
-    <h1 class="h2">Check a job or internship posting</h1>
-    <p class="text-muted">Paste the details you have. Fields you leave blank are reported as "not checked", never as safe.</p>
-
-    {% if errors %}
-    <div class="alert alert-danger" role="alert">
-      <ul class="mb-0">
-        {% for e in errors %}<li>{{ e }}</li>{% endfor %}
-      </ul>
+<section class="hero p-4 p-md-5 mb-4 shadow-sm rise">
+  <div class="row align-items-center g-4">
+    <div class="col-md-auto text-center">
+      <svg class="hero-shield" viewBox="0 0 64 64" role="img" aria-label="JobGuard shield">
+        <path d="M32 4 56 13v17c0 15-10 26-24 30C18 56 8 45 8 30V13z" fill="#ffffff"/>
+        <path d="M22 32l7 7 14-15" fill="none" stroke="#0d6efd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </div>
-    {% endif %}
-
-    <form method="post" action="{{ url_for('analyze') }}" class="card shadow-sm card-body">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label class="form-label" for="job_title">Job title</label>
-          <input class="form-control" id="job_title" type="text" name="job_title" maxlength="200" value="{{ form.job_title }}">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label" for="company_name">Company name</label>
-          <input class="form-control" id="company_name" type="text" name="company_name" maxlength="200" value="{{ form.company_name }}">
-        </div>
-        <div class="col-12">
-          <label class="form-label" for="description">Job description</label>
-          <textarea class="form-control" id="description" name="description" rows="8" maxlength="20000">{{ form.description }}</textarea>
-        </div>
-        <div class="col-md-4">
-          <label class="form-label" for="salary">Salary or stipend</label>
-          <input class="form-control" id="salary" type="text" name="salary" maxlength="100" value="{{ form.salary }}">
-        </div>
-        <div class="col-md-8">
-          <label class="form-label" for="recruiter_email">Recruiter email</label>
-          <input class="form-control" id="recruiter_email" type="text" name="recruiter_email" maxlength="254" value="{{ form.recruiter_email }}">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label" for="company_website">Company website</label>
-          <input class="form-control" id="company_website" type="text" name="company_website" maxlength="2048" value="{{ form.company_website }}">
-        </div>
-        <div class="col-md-6">
-          <label class="form-label" for="application_url">Application URL</label>
-          <input class="form-control" id="application_url" type="text" name="application_url" maxlength="2048" value="{{ form.application_url }}">
-        </div>
+    <div class="col">
+      <h1 class="display-6 fw-bold mb-2">Check a job or internship posting</h1>
+      <p class="lead mb-3">Get an explainable risk indicator with reasons, not a verdict. JobGuard never opens the links you enter.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="chip">Explainable score</span>
+        <span class="chip">No link is ever opened</span>
+        <span class="chip">Missing data is never "safe"</span>
       </div>
-
-      <p class="small text-muted mt-3 mb-3">
-        Privacy: links you enter may be sent to Google Safe Browsing to check their reputation, if that check is enabled.
-        JobGuard never opens or visits them.
-      </p>
-      <div><button type="submit" class="btn btn-primary">Analyze posting</button></div>
-    </form>
+    </div>
   </div>
+</section>
+
+{% if errors %}
+<div class="alert alert-danger" role="alert">
+  <ul class="mb-0">
+    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+  </ul>
 </div>
+{% endif %}
+
+<form id="analyzeForm" method="post" action="{{ url_for('analyze') }}" class="card shadow-sm card-body rise">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <span class="small text-muted">Try an example (made-up demonstration data):</span>
+    <button type="button" class="btn btn-sm btn-outline-success" data-sample="low">Low-risk example</button>
+    <button type="button" class="btn btn-sm btn-outline-warning" data-sample="medium">Medium-risk example</button>
+    <button type="button" class="btn btn-sm btn-outline-danger" data-sample="high">High-risk example</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-sample="clear">Clear</button>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label" for="job_title">Job title</label>
+      <input class="form-control" id="job_title" type="text" name="job_title" maxlength="200" value="{{ form.job_title }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="company_name">Company name</label>
+      <input class="form-control" id="company_name" type="text" name="company_name" maxlength="200" value="{{ form.company_name }}">
+    </div>
+    <div class="col-12">
+      <label class="form-label" for="description">Job description</label>
+      <textarea class="form-control" id="description" name="description" rows="8" maxlength="20000">{{ form.description }}</textarea>
+      <div class="form-text text-end"><span id="descCount">0</span> / 20000 characters</div>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="salary">Salary or stipend</label>
+      <input class="form-control" id="salary" type="text" name="salary" maxlength="100" value="{{ form.salary }}">
+    </div>
+    <div class="col-md-8">
+      <label class="form-label" for="recruiter_email">Recruiter email</label>
+      <input class="form-control" id="recruiter_email" type="text" name="recruiter_email" maxlength="254" value="{{ form.recruiter_email }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="company_website">Company website</label>
+      <input class="form-control" id="company_website" type="text" name="company_website" maxlength="2048" value="{{ form.company_website }}">
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="application_url">Application URL</label>
+      <input class="form-control" id="application_url" type="text" name="application_url" maxlength="2048" value="{{ form.application_url }}">
+    </div>
+  </div>
+
+  <p class="small text-muted mt-3 mb-3">
+    Privacy: links you enter may be sent to Google Safe Browsing to check their reputation, if that check is enabled.
+    JobGuard never opens or visits them.
+  </p>
+  <div>
+    <button id="analyzeBtn" type="submit" class="btn btn-primary btn-lg">
+      <span id="analyzeSpinner" class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+      <span id="analyzeLabel">Analyze posting</span>
+    </button>
+  </div>
+</form>
 {% endblock %}

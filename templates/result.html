@@ -10,21 +10,27 @@
 
 <p class="text-muted mb-2">{{ r.input.job_title or "(no title)" }} at {{ r.input.company_name or "(no company given)" }}</p>
 
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm mb-4 rise">
   <div class="card-body">
-    <div class="d-flex flex-wrap align-items-center gap-3">
-      <span class="badge text-bg-{{ colors[a.risk_level] }} fs-5">{{ a.risk_level }} risk</span>
-      <h1 class="h3 mb-0">Risk score: {{ a.risk_score }} / 100</h1>
+    <div class="d-flex flex-wrap align-items-center gap-4">
+      <svg class="score-gauge" viewBox="0 0 120 120" role="img" aria-label="Risk score {{ a.risk_score }} out of 100">
+        <circle class="gauge-track" cx="60" cy="60" r="52" fill="none" stroke-width="10"></circle>
+        <circle class="gauge-value risk-{{ a.risk_level|lower }}" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="{{ (a.risk_score * 3.267)|round(1) }} 326.7"></circle>
+        <text class="gauge-text" x="60" y="68" text-anchor="middle" data-count="{{ a.risk_score }}">{{ a.risk_score }}</text>
+      </svg>
+      <div>
+        <span class="badge text-bg-{{ colors[a.risk_level] }} fs-5">{{ a.risk_level }} risk</span>
+        <h1 class="h3 mt-2 mb-1">Risk score: {{ a.risk_score }} / 100</h1>
+        <p class="small text-muted mb-0">{{ a.disclaimer }}</p>
+        {% for n in a.notes %}<p class="small mb-0 mt-2">{{ n }}</p>{% endfor %}
+      </div>
     </div>
-    <progress class="risk-meter risk-{{ a.risk_level|lower }} mt-3" value="{{ a.risk_score }}" max="100" aria-label="Risk score">{{ a.risk_score }}</progress>
-    <p class="small text-muted mt-3 mb-0">{{ a.disclaimer }}</p>
-    {% for n in a.notes %}<p class="small mb-0 mt-2">{{ n }}</p>{% endfor %}
   </div>
 </div>
 
 <div class="row g-4 mb-4">
   <div class="col-lg-6">
-    <div class="card h-100 shadow-sm">
+    <div class="card h-100 shadow-sm lift rise">
       <div class="card-body">
         <h2 class="h5">Model signal <span class="badge text-bg-info">Statistical model</span></h2>
         {% if r.ml.status == "ok" %}
@@ -42,7 +48,7 @@
     </div>
   </div>
   <div class="col-lg-6">
-    <div class="card h-100 shadow-sm">
+    <div class="card h-100 shadow-sm lift rise">
       <div class="card-body">
         <h2 class="h5">What to do next</h2>
         <ul class="mb-0">
@@ -53,7 +59,7 @@
   </div>
 </div>
 
-<div class="card shadow-sm mb-4">
+<div class="card shadow-sm mb-4 rise">
   <div class="card-body">
     <h2 class="h5">Warning signs and checks</h2>
     {% if a.findings %}
@@ -65,7 +71,7 @@
         <tbody>
           {% for f in a.findings %}
           {% set ev = evidence.get(f.evidence_type, [f.evidence_type, "secondary"]) %}
-          <tr>
+          <tr class="finding-row">
             <td>{{ f.points }}</td>
             <td>{{ f.severity }}</td>
             <td><span class="badge text-bg-{{ ev[1] }}">{{ ev[0] }}</span></td>

@@ -2,7 +2,7 @@
 {% block title %}Dashboard - JobGuard AI{% endblock %}
 {% block content %}
 <h1 class="h2">Dashboard</h1>
-<p class="lead">Total analyses: {{ stats.total }}</p>
+<p class="lead" id="totalLine">Total analyses: {{ stats.total }}</p>
 {% if stats.total > 0 %}
 <div class="card shadow-sm mb-4">
   <div class="card-body">
@@ -19,21 +19,21 @@
   <div class="col-md-4">
     <div class="card border-success h-100"><div class="card-body">
       <div class="text-success small text-uppercase">Low risk</div>
-      <div class="display-6">{{ stats.by_level.Low }}</div>
+      <div class="display-6" data-level="Low" data-count="{{ stats.by_level.Low }}">{{ stats.by_level.Low }}</div>
       <div class="small text-muted">Few warning signs found. Not a guarantee the posting is genuine.</div>
     </div></div>
   </div>
   <div class="col-md-4">
     <div class="card border-warning h-100"><div class="card-body">
       <div class="text-warning-emphasis small text-uppercase">Medium risk</div>
-      <div class="display-6">{{ stats.by_level.Medium }}</div>
+      <div class="display-6" data-level="Medium" data-count="{{ stats.by_level.Medium }}">{{ stats.by_level.Medium }}</div>
       <div class="small text-muted">Suspicious postings worth verifying.</div>
     </div></div>
   </div>
   <div class="col-md-4">
     <div class="card border-danger h-100"><div class="card-body">
       <div class="text-danger small text-uppercase">High risk</div>
-      <div class="display-6">{{ stats.by_level.High }}</div>
+      <div class="display-6" data-level="High" data-count="{{ stats.by_level.High }}">{{ stats.by_level.High }}</div>
       <div class="small text-muted">Several warning signs from independent checks.</div>
     </div></div>
   </div>
@@ -55,7 +55,7 @@
             <td>{{ row.job_title }}</td>
             <td>{{ row.company_name }}</td>
             <td>{{ row.risk_score }}</td>
-            <td>{{ row.risk_level }}</td>
+            <td><span class="badge text-bg-{{ {"Low": "success", "Medium": "warning", "High": "danger"}.get(row.risk_level, "secondary") }}">{{ row.risk_level }}</span></td>
             <td class="finding-detail">{{ row.detected_signals|join(", ") }}</td>
           </tr>
           {% endfor %}
@@ -75,3 +75,4 @@
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 {% endif %}
 {% endblock %}
+
