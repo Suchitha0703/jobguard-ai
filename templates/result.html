@@ -1,0 +1,63 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analysis result - JobGuard AI</title>
+</head>
+<body>
+  {% set a = r.assessment %}
+  {% set labels = {"verified": "Verified fact", "heuristic": "Rule-based suspicion", "model": "Statistical model"} %}
+
+  <h1>Analysis result</h1>
+  {% if save_warning %}<p>{{ save_warning }}</p>{% endif %}
+  {% for w in r.warnings %}<p>Note: {{ w }}</p>{% endfor %}
+
+  <p>Posting: {{ r.input.job_title or "(no title)" }} at {{ r.input.company_name or "(no company given)" }}</p>
+
+  <h2>Risk score: {{ a.risk_score }} / 100 ({{ a.risk_level }} risk)</h2>
+  <p>{{ a.disclaimer }}</p>
+  {% for n in a.notes %}<p>{{ n }}</p>{% endfor %}
+
+  <h2>Model signal</h2>
+  {% if r.ml.status == "ok" %}
+  <p>Model score: {{ "%.2f"|format(r.ml.score) }} (scale 0 to 1). This is a statistical pattern score learned from an older public dataset. It is not the probability that the posting is fake.</p>
+  {% if r.ml.top_terms %}
+  <p>Words that raised the score:
+    {% for t in r.ml.top_terms %}{{ t.term }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% else %}
+  <p>The model was not run for this posting.</p>
+  {% endif %}
+
+  <h2>Warning signs and checks</h2>
+  {% if a.findings %}
+  <table border="1" cellpadding="4">
+    <tr><th>Points</th><th>Severity</th><th>Type of evidence</th><th>What was found</th><th>Detail</th></tr>
+    {% for f in a.findings %}
+    <tr>
+      <td>{{ f.points }}</td>
+      <td>{{ f.severity }}</td>
+      <td>{{ labels.get(f.evidence_type, f.evidence_type) }}</td>
+      <td>{{ f.message }}</td>
+      <td>{{ f.detail }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No warning signs were found by the checks that ran. That is not a guarantee.</p>
+  {% endif %}
+
+  {% if a.not_checked %}
+  <h2>Not checked</h2>
+  <p>These checks did not run: {{ a.not_checked|join(", ") }}. A check that did not run is never evidence of safety.</p>
+  {% endif %}
+
+  <h2>What to do next</h2>
+  <ul>
+    {% for rec in a.recommendations %}<li>{{ rec }}</li>{% endfor %}
+  </ul>
+
+  <p><a href="{{ url_for('index') }}">Check another posting</a> | <a href="{{ url_for('dashboard') }}">Dashboard</a></p>
+</body>
+</html>

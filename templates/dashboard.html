@@ -1,0 +1,39 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - JobGuard AI</title>
+</head>
+<body>
+  <h1>Dashboard</h1>
+  <p>Total analyses: {{ stats.total }}</p>
+  <ul>
+    <li>Low risk: {{ stats.by_level.Low }}</li>
+    <li>Medium risk: {{ stats.by_level.Medium }}</li>
+    <li>High risk: {{ stats.by_level.High }}</li>
+  </ul>
+  <p>Low risk means few warning signs were found. It does not mean a posting is genuine.</p>
+
+  <h2>Recent analyses</h2>
+  {% if recent %}
+  <table border="1" cellpadding="4">
+    <tr><th>When (UTC)</th><th>Title</th><th>Company</th><th>Score</th><th>Level</th><th>Signals</th></tr>
+    {% for row in recent %}
+    <tr>
+      <td>{{ row.created_at }}</td>
+      <td>{{ row.job_title }}</td>
+      <td>{{ row.company_name }}</td>
+      <td>{{ row.risk_score }}</td>
+      <td>{{ row.risk_level }}</td>
+      <td>{{ row.detected_signals|join(", ") }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No analyses yet.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('index') }}">Check a posting</a></p>
+</body>
+</html>
