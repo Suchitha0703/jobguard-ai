@@ -1,7 +1,7 @@
 ﻿import os
 import sqlite3
 
-from flask import Flask, render_template, request
+from flask import Flask, jsonify, render_template, request
 from flask_wtf.csrf import CSRFProtect
 
 from database.db import get_recent, get_stats, init_db, save_analysis
@@ -57,6 +57,9 @@ def create_app(test_config=None):
             save_warning = "The result could not be saved to your history."
         return render_template("result.html", r=result, save_warning=save_warning)
 
+    @app.route("/api/stats")
+    def api_stats():
+        return jsonify(get_stats(app.config["DATABASE"]))
     @app.route("/dashboard")
     def dashboard():
         db_path = app.config["DATABASE"]
@@ -68,3 +71,4 @@ def create_app(test_config=None):
 if __name__ == "__main__":
     application = create_app()
     application.run(host="127.0.0.1", port=5000, debug=os.getenv("FLASK_DEBUG") == "1")
+

@@ -3,6 +3,17 @@
 {% block content %}
 <h1 class="h2">Dashboard</h1>
 <p class="lead">Total analyses: {{ stats.total }}</p>
+{% if stats.total > 0 %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h2 class="h5">Risk levels</h2>
+    <div class="chart-box mx-auto">
+      <canvas id="riskChart" data-url="{{ url_for('api_stats') }}" role="img" aria-label="Doughnut chart of analyses by risk level"></canvas>
+    </div>
+    <p id="chartNote" class="small text-muted text-center mt-2 mb-0">Counts of past analyses by risk level. Low risk does not mean a posting is genuine.</p>
+  </div>
+</div>
+{% endif %}
 
 <div class="row g-3 mb-4">
   <div class="col-md-4">
@@ -56,4 +67,11 @@
     {% endif %}
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if stats.total > 0 %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
 {% endblock %}
