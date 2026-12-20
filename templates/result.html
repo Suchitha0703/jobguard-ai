@@ -1,63 +1,94 @@
-﻿<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analysis result - JobGuard AI</title>
-</head>
-<body>
-  {% set a = r.assessment %}
-  {% set labels = {"verified": "Verified fact", "heuristic": "Rule-based suspicion", "model": "Statistical model"} %}
+﻿{% extends "base.html" %}
+{% block title %}Result - JobGuard AI{% endblock %}
+{% block content %}
+{% set a = r.assessment %}
+{% set colors = {"Low": "success", "Medium": "warning", "High": "danger"} %}
+{% set evidence = {"verified": ["Verified fact", "primary"], "heuristic": ["Rule-based suspicion", "secondary"], "model": ["Statistical model", "info"]} %}
 
-  <h1>Analysis result</h1>
-  {% if save_warning %}<p>{{ save_warning }}</p>{% endif %}
-  {% for w in r.warnings %}<p>Note: {{ w }}</p>{% endfor %}
+{% if save_warning %}<div class="alert alert-warning">{{ save_warning }}</div>{% endif %}
+{% for w in r.warnings %}<div class="alert alert-info">{{ w }}</div>{% endfor %}
 
-  <p>Posting: {{ r.input.job_title or "(no title)" }} at {{ r.input.company_name or "(no company given)" }}</p>
+<p class="text-muted mb-2">{{ r.input.job_title or "(no title)" }} at {{ r.input.company_name or "(no company given)" }}</p>
 
-  <h2>Risk score: {{ a.risk_score }} / 100 ({{ a.risk_level }} risk)</h2>
-  <p>{{ a.disclaimer }}</p>
-  {% for n in a.notes %}<p>{{ n }}</p>{% endfor %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <span class="badge text-bg-{{ colors[a.risk_level] }} fs-5">{{ a.risk_level }} risk</span>
+      <h1 class="h3 mb-0">Risk score: {{ a.risk_score }} / 100</h1>
+    </div>
+    <progress class="risk-meter risk-{{ a.risk_level|lower }} mt-3" value="{{ a.risk_score }}" max="100" aria-label="Risk score">{{ a.risk_score }}</progress>
+    <p class="small text-muted mt-3 mb-0">{{ a.disclaimer }}</p>
+    {% for n in a.notes %}<p class="small mb-0 mt-2">{{ n }}</p>{% endfor %}
+  </div>
+</div>
 
-  <h2>Model signal</h2>
-  {% if r.ml.status == "ok" %}
-  <p>Model score: {{ "%.2f"|format(r.ml.score) }} (scale 0 to 1). This is a statistical pattern score learned from an older public dataset. It is not the probability that the posting is fake.</p>
-  {% if r.ml.top_terms %}
-  <p>Words that raised the score:
-    {% for t in r.ml.top_terms %}{{ t.term }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
-  {% endif %}
-  {% else %}
-  <p>The model was not run for this posting.</p>
-  {% endif %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">Model signal <span class="badge text-bg-info">Statistical model</span></h2>
+        {% if r.ml.status == "ok" %}
+        <p class="mb-2">Model score: <strong>{{ "%.2f"|format(r.ml.score) }}</strong> on a 0 to 1 scale.</p>
+        <p class="small text-muted">A statistical pattern score learned from an older public dataset. It is not the probability that the posting is fake.</p>
+        {% if r.ml.top_terms %}
+        <p class="mb-0">Words that raised the score:
+          {% for t in r.ml.top_terms %}<span class="badge text-bg-light border">{{ t.term }}</span> {% endfor %}
+        </p>
+        {% endif %}
+        {% else %}
+        <p class="mb-0">The model was not run for this posting.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5">What to do next</h2>
+        <ul class="mb-0">
+          {% for rec in a.recommendations %}<li>{{ rec }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <h2>Warning signs and checks</h2>
-  {% if a.findings %}
-  <table border="1" cellpadding="4">
-    <tr><th>Points</th><th>Severity</th><th>Type of evidence</th><th>What was found</th><th>Detail</th></tr>
-    {% for f in a.findings %}
-    <tr>
-      <td>{{ f.points }}</td>
-      <td>{{ f.severity }}</td>
-      <td>{{ labels.get(f.evidence_type, f.evidence_type) }}</td>
-      <td>{{ f.message }}</td>
-      <td>{{ f.detail }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% else %}
-  <p>No warning signs were found by the checks that ran. That is not a guarantee.</p>
-  {% endif %}
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h2 class="h5">Warning signs and checks</h2>
+    {% if a.findings %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Points</th><th>Severity</th><th>Evidence</th><th>What was found</th><th>Detail</th></tr>
+        </thead>
+        <tbody>
+          {% for f in a.findings %}
+          {% set ev = evidence.get(f.evidence_type, [f.evidence_type, "secondary"]) %}
+          <tr>
+            <td>{{ f.points }}</td>
+            <td>{{ f.severity }}</td>
+            <td><span class="badge text-bg-{{ ev[1] }}">{{ ev[0] }}</span></td>
+            <td>{{ f.message }}</td>
+            <td class="finding-detail">{{ f.detail }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="mb-0">No warning signs were found by the checks that ran. That is not a guarantee.</p>
+    {% endif %}
+  </div>
+</div>
 
-  {% if a.not_checked %}
-  <h2>Not checked</h2>
-  <p>These checks did not run: {{ a.not_checked|join(", ") }}. A check that did not run is never evidence of safety.</p>
-  {% endif %}
+{% if a.not_checked %}
+<div class="alert alert-secondary">
+  <strong>Not checked:</strong> {{ a.not_checked|join(", ") }}.
+  A check that did not run is never evidence of safety.
+</div>
+{% endif %}
 
-  <h2>What to do next</h2>
-  <ul>
-    {% for rec in a.recommendations %}<li>{{ rec }}</li>{% endfor %}
-  </ul>
-
-  <p><a href="{{ url_for('index') }}">Check another posting</a> | <a href="{{ url_for('dashboard') }}">Dashboard</a></p>
-</body>
-</html>
+<a class="btn btn-primary" href="{{ url_for('index') }}">Check another posting</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+{% endblock %}

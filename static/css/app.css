@@ -1,0 +1,10 @@
+﻿.risk-meter {
+  width: 100%;
+  height: 1.25rem;
+}
+.risk-low { accent-color: #198754; }
+.risk-medium { accent-color: #ffc107; }
+.risk-high { accent-color: #dc3545; }
+
+.brand-logo { height: 2rem; width: 2rem; }
+.finding-detail { word-break: break-word; max-width: 18rem; }
