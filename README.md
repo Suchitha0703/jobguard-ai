@@ -83,7 +83,7 @@ Copy-Item .env.example .env
 | Threshold 0.3 on test | precision 0.455, recall 0.936 |
 | Threshold 0.6 on test | precision 0.836, recall 0.769 |
 
-The thresholds were chosen from out-of-fold training results before the test set was scored. The test set holds only 173 fraudulent postings, so these figures are noisy.
+The thresholds were confirmed using out-of-fold training results, but a threshold table had already been viewed on the test set during model comparison, so the test figures may be slightly optimistic. The test set holds only 173 fraudulent postings, so these figures are noisy.
 
 **Rule-based detection on EMSCAD:** the rules fired on 6 of 866 fraudulent postings (0.7%) and on 13 of 17,014 genuine ones (0.1%). EMSCAD contains almost none of the fee-demand scams the rules target, so **the rules are not validated by this dataset**.
 
@@ -120,6 +120,7 @@ reports/                   evaluation outputs
 ## Data and privacy
 
 Links you enter may be sent to Google Safe Browsing when that check is enabled. Nothing else leaves the server.
+
 
 
 
