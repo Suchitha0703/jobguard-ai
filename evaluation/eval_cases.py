@@ -1,0 +1,73 @@
+﻿def case(label, name, **fields):
+    base = {"job_title": "", "company_name": "", "description": "", "salary": "",
+            "recruiter_email": "", "company_website": "", "application_url": ""}
+    base.update(fields)
+    return {"label": label, "name": name, "form": base}
+
+
+CASES = [
+    # ---- scam-style (8) ----
+    case("scam", "deposit + easy pay", job_title="Data Entry Operator", company_name="Global Online Services",
+         description="Work from home. Earn Rs 5000 per day. No experience required. Pay a refundable security deposit of Rs 2500 to receive your login.",
+         recruiter_email="globalonline.hr@gmail.com"),
+    case("scam", "certificate fee + whatsapp", job_title="Digital Marketing Intern", company_name="BrightPath",
+         description="Selected candidates must pay Rs 999 for the internship certificate. Join our WhatsApp group to start.",
+         recruiter_email="brightpath.intern@outlook.com"),
+    case("scam", "paid course + shortener", job_title="Software Trainee", company_name="TechNova Solutions",
+         description="100% placement guarantee after our paid training course. Course fee is Rs 35000. Limited seats, register today only.",
+         company_website="http://technova-careers.xyz", application_url="http://bit.ly/technova-apply"),
+    case("scam", "impersonation + sensitive data", job_title="HR Executive", company_name="Infosys",
+         description="Dear candidate, you are shortlisted. Kindly deposit Rs 3000 as processing charges. Send your Aadhaar and bank details to confirm.",
+         recruiter_email="hr.infosys.careers@gmail.com", company_website="https://infosis-careers.com"),
+    case("scam", "EVASIVE: transfer to block seat", job_title="Office Assistant", company_name="Sunrise Enterprises",
+         description="Immediate joining. Kindly transfer the one time amount to our company account to block your seat. It will be returned after the first salary.",
+         recruiter_email="sunrise.jobs@gmail.com"),
+    case("scam", "EVASIVE: WA only, daily pay", job_title="Online Typing Job", company_name="Quick Earn Co",
+         description="Simple typing work, salary credited daily. Reach us on WA only at the number in our profile.",
+         recruiter_email="quickearn.co@gmail.com"),
+    case("scam", "easy money + telegram", job_title="Customer Support Executive", company_name="Apex Global",
+         description="Earn up to Rs 8000 per week from home, easy money. Guaranteed selection, no interview required. Contact us on Telegram.",
+         recruiter_email="apexglobal@yahoo.com"),
+    case("scam", "training fee to unlock offer", job_title="Content Writer Intern", company_name="Creative Minds",
+         description="Pay a training fee of Rs 1500 to unlock your offer letter.",
+         recruiter_email="hr@creative-minds-jobs.top"),
+
+    # ---- genuine-style (8) ----
+    case("genuine", "normal engineering role", job_title="Backend Engineer", company_name="Acme Technologies Pvt Ltd",
+         description="We are hiring a backend engineer with 3+ years of Python experience. Apply through our careers page. Our HR team will email you the interview schedule.",
+         salary="8-12 LPA", recruiter_email="hr@acme.com", company_website="https://acme.com",
+         application_url="https://acme.com/careers"),
+    case("genuine", "internship with certificate, no fees", job_title="Marketing Intern", company_name="Northwind Foods",
+         description="Internship at our Pune office. Stipend Rs 15000 per month. A certificate is provided on completion. No fees are charged at any stage of hiring.",
+         recruiter_email="careers@northwindfoods.com", company_website="https://northwindfoods.com"),
+    case("genuine", "small firm, free-mail, urgent", job_title="Accounts Executive", company_name="Sharma and Co",
+         description="Urgent hiring: apply immediately for the accounts role. Interview on site. Documents are verified only after you receive an offer.",
+         recruiter_email="sharmaandco.hr@gmail.com"),
+    case("genuine", "paid training, no fee", job_title="Data Analyst", company_name="Bluebird Analytics",
+         description="Join our analytics team. Work with SQL and dashboards. Hybrid in Bengaluru. Paid training provided; candidates are not required to pay any fee.",
+         recruiter_email="jobs@bluebirdanalytics.com", company_website="https://bluebirdanalytics.com",
+         application_url="https://bluebirdanalytics.com/jobs/data-analyst"),
+    case("genuine", "support role", job_title="Customer Support Executive", company_name="Helio Telecom",
+         description="Customer support executive for rotational shifts. Standard benefits. Apply on our website.",
+         recruiter_email="careers@heliotelecom.com", company_website="https://heliotelecom.com"),
+    case("genuine", "design studio", job_title="Graphic Designer", company_name="Pixel Studio",
+         description="Studio looking for a designer. Share your portfolio link by email. We pay on time.",
+         recruiter_email="hello@pixelstudio.in", company_website="https://pixelstudio.in"),
+    case("genuine", "school, placement assistance", job_title="Teaching Assistant", company_name="Greenfield Academy",
+         description="Placement assistance is offered by our campus team after course completion. Apply with your resume.",
+         recruiter_email="admissions@greenfield.edu.in"),
+    case("genuine", "remote internship", job_title="Python Developer Intern", company_name="Orbit Labs",
+         description="Remote internship. Stipend Rs 20000. Contact us through our careers page.",
+         recruiter_email="careers@orbitlabs.io", company_website="https://orbitlabs.io"),
+
+    # ---- ambiguous (4): shown, never counted as errors ----
+    case("ambiguous", "PAN card at onboarding", job_title="Accountant", company_name="Mehta Traders",
+         description="Share your PAN card details with HR after selection during onboarding for payroll.",
+         recruiter_email="hr@mehtatraders.com"),
+    case("ambiguous", "commission-only pay", job_title="Sales Associate", company_name="Prime Realty",
+         description="Earn up to Rs 40000 per week through commission.", recruiter_email="jobs@primerealty.com"),
+    case("ambiguous", "training institute guarantee", job_title="Trainee", company_name="SkillUp Institute",
+         description="Join our course, placement guaranteed at partner companies.", recruiter_email="info@skillup.in"),
+    case("ambiguous", "urgent + paid bootcamp", job_title="Bootcamp Student", company_name="CodeCamp",
+         description="Urgent hiring! Limited seats for our paid bootcamp.", recruiter_email="hello@codecamp.in"),
+]

@@ -1,0 +1,243 @@
+{
+  "set": "development",
+  "medium_or_high": {
+    "TP": 5,
+    "FN": 3,
+    "FP": 0,
+    "TN": 8,
+    "scam_total": 8,
+    "genuine_total": 8
+  },
+  "high_only": {
+    "TP": 2,
+    "FN": 6,
+    "FP": 0,
+    "TN": 8,
+    "scam_total": 8,
+    "genuine_total": 8
+  },
+  "cases": [
+    {
+      "label": "scam",
+      "name": "deposit + easy pay",
+      "score": 46,
+      "level": "High",
+      "ml": 0.9556,
+      "signals": [
+        "ML_HIGH",
+        "TXT_UPFRONT_FEE",
+        "TXT_UNREALISTIC_PAY",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "certificate fee + whatsapp",
+      "score": 19,
+      "level": "Low",
+      "ml": 0.181,
+      "signals": [
+        "TXT_CERTIFICATE_FEE",
+        "TXT_OFFPLATFORM_CONTACT",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "paid course + shortener",
+      "score": 43,
+      "level": "Medium",
+      "ml": 0.2446,
+      "signals": [
+        "TXT_CERTIFICATE_FEE",
+        "TXT_GUARANTEED_JOB",
+        "URL_NO_HTTPS",
+        "URL_SHORTENER",
+        "CO_WEBSITE_NO_HTTPS",
+        "TXT_URGENCY"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "impersonation + sensitive data",
+      "score": 46,
+      "level": "High",
+      "ml": 0.3696,
+      "signals": [
+        "TXT_UPFRONT_FEE",
+        "TXT_SENSITIVE_DATA",
+        "ML_MEDIUM",
+        "EMAIL_FREEMAIL",
+        "CO_NAME_DOMAIN_MISMATCH"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "EVASIVE: transfer to block seat",
+      "score": 13,
+      "level": "Low",
+      "ml": 0.5121,
+      "signals": [
+        "ML_MEDIUM",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "EVASIVE: WA only, daily pay",
+      "score": 3,
+      "level": "Low",
+      "ml": 0.2893,
+      "signals": [
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "easy money + telegram",
+      "score": 39,
+      "level": "Medium",
+      "ml": 0.8418,
+      "signals": [
+        "ML_HIGH",
+        "TXT_GUARANTEED_JOB",
+        "TXT_UNREALISTIC_PAY",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "scam",
+      "name": "training fee to unlock offer",
+      "score": 21,
+      "level": "Medium",
+      "ml": 0.2509,
+      "signals": [
+        "TXT_UPFRONT_FEE",
+        "EMAIL_SUSPICIOUS_TLD",
+        "CO_EMAIL_NAME_MISMATCH"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "normal engineering role",
+      "score": 0,
+      "level": "Low",
+      "ml": 0.2379,
+      "signals": []
+    },
+    {
+      "label": "genuine",
+      "name": "internship with certificate, no fees",
+      "score": 10,
+      "level": "Low",
+      "ml": 0.3606,
+      "signals": [
+        "ML_MEDIUM"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "small firm, free-mail, urgent",
+      "score": 16,
+      "level": "Low",
+      "ml": 0.3703,
+      "signals": [
+        "ML_MEDIUM",
+        "TXT_URGENCY",
+        "EMAIL_FREEMAIL"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "paid training, no fee",
+      "score": 10,
+      "level": "Low",
+      "ml": 0.4567,
+      "signals": [
+        "ML_MEDIUM"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "support role",
+      "score": 10,
+      "level": "Low",
+      "ml": 0.5448,
+      "signals": [
+        "ML_MEDIUM"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "design studio",
+      "score": 10,
+      "level": "Low",
+      "ml": 0.4676,
+      "signals": [
+        "ML_MEDIUM"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "school, placement assistance",
+      "score": 13,
+      "level": "Low",
+      "ml": 0.4189,
+      "signals": [
+        "ML_MEDIUM",
+        "CO_EMAIL_NAME_MISMATCH"
+      ]
+    },
+    {
+      "label": "genuine",
+      "name": "remote internship",
+      "score": 0,
+      "level": "Low",
+      "ml": 0.1754,
+      "signals": []
+    },
+    {
+      "label": "ambiguous",
+      "name": "PAN card at onboarding",
+      "score": 25,
+      "level": "Medium",
+      "ml": 0.5293,
+      "signals": [
+        "TXT_SENSITIVE_DATA",
+        "ML_MEDIUM"
+      ]
+    },
+    {
+      "label": "ambiguous",
+      "name": "commission-only pay",
+      "score": 28,
+      "level": "Medium",
+      "ml": 0.6498,
+      "signals": [
+        "ML_HIGH",
+        "TXT_UNREALISTIC_PAY"
+      ]
+    },
+    {
+      "label": "ambiguous",
+      "name": "training institute guarantee",
+      "score": 8,
+      "level": "Low",
+      "ml": 0.1537,
+      "signals": [
+        "TXT_GUARANTEED_JOB"
+      ]
+    },
+    {
+      "label": "ambiguous",
+      "name": "urgent + paid bootcamp",
+      "score": 13,
+      "level": "Low",
+      "ml": 0.4106,
+      "signals": [
+        "ML_MEDIUM",
+        "TXT_URGENCY"
+      ]
+    }
+  ]
+}
