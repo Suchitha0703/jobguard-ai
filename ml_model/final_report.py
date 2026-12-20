@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 
 import joblib
@@ -14,7 +14,7 @@ PROCESSED_DIR = BASE_DIR / "dataset" / "processed"
 MODEL_DIR = BASE_DIR / "ml_model" / "saved_model"
 REPORT_DIR = BASE_DIR / "reports"
 
-# Chosen from out-of-fold training results, BEFORE looking at the test set
+# Confirmed using out-of-fold training results; a threshold table was viewed on the test set earlier during model comparison
 MEDIUM_THRESHOLD = 0.3
 HIGH_THRESHOLD = 0.6
 
