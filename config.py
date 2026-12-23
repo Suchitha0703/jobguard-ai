@@ -21,4 +21,5 @@ class Config:
     WTF_CSRF_TIME_LIMIT = 3600
     MAX_CONTENT_LENGTH = 256 * 1024
 
-    DATABASE = str(BASE_DIR / "database" / "jobguard.db")
+    DATABASE = os.getenv("DATABASE_PATH") or str(BASE_DIR / "database" / "jobguard.db")
+
